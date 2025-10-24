@@ -21,6 +21,8 @@
             --success: #4CAF50;
             --vintage: #F8F3E6;
             --border: #D7CCC8;
+            --google-red: #DB4437;
+            --github-dark: #333333;
         }
 
         * {
@@ -41,6 +43,188 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+        }
+
+        /* Authentication Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-content {
+            background-color: var(--white);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid var(--primary);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--light);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: background-color 0.3s;
+        }
+
+        .auth-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .social-auth {
+            margin: 1.5rem 0;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .divider span {
+            background: var(--white);
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .social-button.google {
+            border-color: var(--google-red);
+            color: var(--google-red);
+        }
+
+        .social-button.github {
+            border-color: var(--github-dark);
+            color: var(--github-dark);
+        }
+
+        .social-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .social-button i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-auth {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
         }
 
         /* Header Styles */
@@ -143,26 +327,31 @@
             border: 2px solid var(--accent);
         }
 
+        .login-btn {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Rest of the styles remain the same as previous version */
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(139, 69, 19, 0.85), rgba(139, 69, 19, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%238B4513"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="%23D2691E" opacity="0.2"/></svg>');
-            background-size: cover;
+            background: linear-gradient(rgba(139, 69, 19, 0.85), rgba(139, 69, 19, 0.9));
             color: var(--white);
             padding: 4rem 0;
             text-align: center;
             position: relative;
             border-bottom: 5px solid var(--accent);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M40,40 L160,40 L160,160 L40,160 Z" fill="none" stroke="%23F4A460" stroke-width="2" stroke-dasharray="5,5"/></svg>');
-            opacity: 0.3;
         }
 
         .hero h1 {
@@ -192,8 +381,6 @@
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            position: relative;
-            z-index: 1;
         }
 
         .cta-button:hover {
@@ -263,7 +450,6 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             transition: transform 0.3s, box-shadow 0.3s;
             border: 1px solid var(--border);
-            position: relative;
         }
 
         .coffee-card:hover {
@@ -273,26 +459,13 @@
 
         .coffee-image {
             height: 200px;
-            background-color: var(--gray);
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--gray-dark);
             font-size: 4rem;
-            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
             position: relative;
-            overflow: hidden;
-        }
-
-        .coffee-image::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%239E9E9E" stroke-width="1" stroke-dasharray="3,3"/></svg>');
-            opacity: 0.3;
         }
 
         .coffee-details {
@@ -540,25 +713,6 @@
             position: relative;
         }
 
-        .brand-message::before, .brand-message::after {
-            content: """;
-            font-size: 4rem;
-            color: var(--primary);
-            position: absolute;
-            opacity: 0.3;
-        }
-
-        .brand-message::before {
-            top: 10px;
-            left: 20px;
-        }
-
-        .brand-message::after {
-            bottom: 10px;
-            right: 20px;
-            transform: rotate(180deg);
-        }
-
         .brand-message p {
             font-size: 1.3rem;
             font-style: italic;
@@ -631,6 +785,70 @@
     </style>
 </head>
 <body>
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <span class="close-auth" id="closeAuth">&times;</span>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="loginForm">
+                <h2 class="auth-title">Welcome Back</h2>
+                
+                <input type="email" class="auth-input" placeholder="Email" id="loginEmail">
+                <input type="password" class="auth-input" placeholder="Password" id="loginPassword">
+                
+                <button class="auth-button" id="loginBtn">Login</button>
+                
+                <div class="divider"><span>or continue with</span></div>
+                
+                <div class="social-buttons">
+                    <button class="social-button google" id="googleLogin">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+                    <button class="social-button github" id="githubLogin">
+                        <i class="fab fa-github"></i> Continue with GitHub
+                    </button>
+                </div>
+                
+                <div class="auth-footer">
+                    Don't have an account? <span class="auth-link" data-tab="signup">Sign up</span>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="auth-form" id="signupForm">
+                <h2 class="auth-title">Create Account</h2>
+                
+                <input type="text" class="auth-input" placeholder="Full Name" id="signupName">
+                <input type="email" class="auth-input" placeholder="Email" id="signupEmail">
+                <input type="password" class="auth-input" placeholder="Password" id="signupPassword">
+                <input type="password" class="auth-input" placeholder="Confirm Password" id="signupConfirmPassword">
+                
+                <button class="auth-button" id="signupBtn">Create Account</button>
+                
+                <div class="divider"><span>or continue with</span></div>
+                
+                <div class="social-buttons">
+                    <button class="social-button google" id="googleSignup">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+                    <button class="social-button github" id="githubSignup">
+                        <i class="fab fa-github"></i> Continue with GitHub
+                    </button>
+                </div>
+                
+                <div class="auth-footer">
+                    Already have an account? <span class="auth-link" data-tab="login">Login</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header>
         <div class="container">
@@ -652,15 +870,17 @@
                         🛒
                         <span class="cart-count" id="cartCount">0</span>
                     </div>
-                    <div class="user-profile">
-                        <div class="avatar">JS</div>
-                        <span>John Smith</span>
+                    <div class="user-profile" id="userProfile">
+                        <div class="avatar" id="userAvatar">?</div>
+                        <span id="userName">Guest</span>
                     </div>
+                    <button class="login-btn" id="loginButton">Login</button>
                 </div>
             </div>
         </div>
     </header>
 
+    <!-- Rest of the content remains the same -->
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
@@ -762,6 +982,9 @@
     </footer>
 
     <script>
+        // User authentication state
+        let currentUser = null;
+
         // Coffee data with South African pricing
         const coffeeData = [
             {
@@ -835,6 +1058,22 @@
         let currentCategory = 'all';
 
         // DOM elements
+        const authModal = document.getElementById('authModal');
+        const closeAuth = document.getElementById('closeAuth');
+        const loginButton = document.getElementById('loginButton');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const authLinks = document.querySelectorAll('.auth-link');
+        const googleLogin = document.getElementById('googleLogin');
+        const githubLogin = document.getElementById('githubLogin');
+        const googleSignup = document.getElementById('googleSignup');
+        const githubSignup = document.getElementById('githubSignup');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const userProfile = document.getElementById('userProfile');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+
         const coffeeGrid = document.getElementById('coffeeGrid');
         const cartIcon = document.getElementById('cartIcon');
         const cartModal = document.getElementById('cartModal');
@@ -851,6 +1090,184 @@
             renderCoffeeItems();
             setupEventListeners();
             updateCartUI();
+            checkAuthState();
+        }
+
+        // Authentication functions
+        function checkAuthState() {
+            // Check if user is logged in (in a real app, this would check localStorage/tokens)
+            const savedUser = localStorage.getItem('mornifyUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserInterface();
+            }
+        }
+
+        function updateUserInterface() {
+            if (currentUser) {
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                loginButton.style.display = 'none';
+                userProfile.style.display = 'flex';
+            } else {
+                userName.textContent = 'Guest';
+                userAvatar.textContent = '?';
+                loginButton.style.display = 'block';
+                userProfile.style.display = 'flex';
+            }
+        }
+
+        function showAuthModal() {
+            authModal.style.display = 'flex';
+        }
+
+        function hideAuthModal() {
+            authModal.style.display = 'none';
+        }
+
+        function switchAuthTab(tabName) {
+            // Update tabs
+            authTabs.forEach(tab => {
+                if (tab.dataset.tab === tabName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Update forms
+            authForms.forEach(form => {
+                if (form.id === `${tabName}Form`) {
+                    form.classList.add('active');
+                } else {
+                    form.classList.remove('active');
+                }
+            });
+        }
+
+        function loginWithEmail() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+
+            // Simulate login - in real app, this would be an API call
+            currentUser = {
+                name: 'John Smith',
+                email: email,
+                avatar: 'JS'
+            };
+
+            localStorage.setItem('mornifyUser', JSON.stringify(currentUser));
+            updateUserInterface();
+            hideAuthModal();
+            showNotification('Successfully logged in!');
+        }
+
+        function signupWithEmail() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // Simulate signup - in real app, this would be an API call
+            currentUser = {
+                name: name,
+                email: email,
+                avatar: name.charAt(0).toUpperCase()
+            };
+
+            localStorage.setItem('mornifyUser', JSON.stringify(currentUser));
+            updateUserInterface();
+            hideAuthModal();
+            showNotification('Account created successfully!');
+        }
+
+        function loginWithGoogle() {
+            // Simulate Google OAuth - in real app, this would redirect to Google OAuth
+            currentUser = {
+                name: 'Google User',
+                email: 'user@gmail.com',
+                avatar: 'G'
+            };
+
+            localStorage.setItem('mornifyUser', JSON.stringify(currentUser));
+            updateUserInterface();
+            hideAuthModal();
+            showNotification('Logged in with Google!');
+        }
+
+        function loginWithGitHub() {
+            // Simulate GitHub OAuth - in real app, this would redirect to GitHub OAuth
+            currentUser = {
+                name: 'GitHub User',
+                email: 'user@github.com',
+                avatar: 'GH'
+            };
+
+            localStorage.setItem('mornifyUser', JSON.stringify(currentUser));
+            updateUserInterface();
+            hideAuthModal();
+            showNotification('Logged in with GitHub!');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('mornifyUser');
+            updateUserInterface();
+            showNotification('Logged out successfully');
+        }
+
+        // Setup authentication event listeners
+        function setupAuthEventListeners() {
+            loginButton.addEventListener('click', showAuthModal);
+            closeAuth.addEventListener('click', hideAuthModal);
+            
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab));
+            });
+            
+            authLinks.forEach(link => {
+                link.addEventListener('click', () => switchAuthTab(link.dataset.tab));
+            });
+            
+            googleLogin.addEventListener('click', loginWithGoogle);
+            githubLogin.addEventListener('click', loginWithGitHub);
+            googleSignup.addEventListener('click', loginWithGoogle);
+            githubSignup.addEventListener('click', loginWithGitHub);
+            
+            loginBtn.addEventListener('click', loginWithEmail);
+            signupBtn.addEventListener('click', signupWithEmail);
+            
+            userProfile.addEventListener('click', () => {
+                if (currentUser) {
+                    if (confirm('Would you like to logout?')) {
+                        logout();
+                    }
+                } else {
+                    showAuthModal();
+                }
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    hideAuthModal();
+                }
+            });
         }
 
         // Render coffee items based on current category
@@ -879,6 +1296,10 @@
             // Add event listeners to the new "Add to Cart" buttons
             document.querySelectorAll('.add-to-cart').forEach(button => {
                 button.addEventListener('click', (e) => {
+                    if (!currentUser) {
+                        showAuthModal();
+                        return;
+                    }
                     const coffeeId = parseInt(e.target.getAttribute('data-id'));
                     addToCart(coffeeId);
                 });
@@ -887,6 +1308,8 @@
 
         // Setup event listeners
         function setupEventListeners() {
+            setupAuthEventListeners();
+            
             // Category buttons
             categoryButtons.forEach(button => {
                 button.addEventListener('click', (e) => {
@@ -924,6 +1347,11 @@
                     return;
                 }
                 
+                if (!currentUser) {
+                    showAuthModal();
+                    return;
+                }
+                
                 alert(`Thank you for your order! Total: R ${calculateTotal().toFixed(2)}\n\nYour coffee will be prepared with care. Please allow 15-20 minutes for preparation.`);
                 cart = [];
                 updateCartUI();
@@ -953,27 +1381,7 @@
             }
             
             updateCartUI();
-            
-            // Show confirmation
-            const notification = document.createElement('div');
-            notification.textContent = `${coffee.name} added to cart!`;
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background-color: var(--success);
-                color: white;
-                padding: 10px 20px;
-                border-radius: 5px;
-                z-index: 1001;
-                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-                font-weight: bold;
-            `;
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                document.body.removeChild(notification);
-            }, 2000);
+            showNotification(`${coffee.name} added to cart!`);
         }
 
         // Remove item from cart
@@ -1061,6 +1469,29 @@
             
             // Update total
             cartTotal.textContent = `R ${calculateTotal().toFixed(2)}`;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: var(--success);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 5px;
+                z-index: 1001;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                font-weight: bold;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
         }
 
         // Initialize the app when DOM is loaded
